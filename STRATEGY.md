@@ -26,8 +26,12 @@ practice window alone.
    below the peak close since entry. Wide on purpose: with 0.3% fees per
    side, tight stops whipsaw (the kit's momentum baseline loses ~38% on
    the practice window by churning 440 trades).
-4. **Flatten before the end.** From step 284 on, no new buys and every
+4. **Flatten before the end.** From step 285 on, no new buys and every
    position is sold, so the final forced sale cannot eat the score.
+   (285, not 284: a one-at-a-time sweep on 5 Dec showed the sell filling
+   at step 286's open gains +0.6% on the practice window with the same
+   4 trades, same 3.35% drawdown and identical half/mirror scores, while
+   still leaving 2 steps of buffer before the end.)
 5. **Own-ledger simulation.** The bot replays the house engine's rules on
    its own decisions (fills at next open, 0.3% fee, pending orders), so it
    always knows its exact BTC balance, positions and total holdings. No
@@ -48,7 +52,7 @@ Exact integer replay of the house engine (verified byte-identical to
 
 | Check | Score (pBTC) | Notes |
 |---|---|---|
-| This bot, practice window | **1,055,587,846,227** | final 1,092,187,964,470; worst DD 3.35%; 4 trades |
+| This bot, practice window | **1,061,978,443,994** | final 1,098,800,141,743; worst DD 3.35%; 4 trades |
 | Hold 1 BTC (no trades) | 1,000,000,000,000 | baseline; not prize-eligible (0 trades) |
 | Kit momentum baseline | 620,892,344,722 | 440 trades, whipsawed by fees |
 | Buy-and-hold ETH 100% | 1,068,900,000,000 approx. | directional bet; loses in a downtrend |

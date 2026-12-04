@@ -25,11 +25,10 @@ Wire protocol (agent-fun/btc-ledger/v1): one JSON candle line in, one JSON
 decision line out, lockstep, until stdin ends.
 
 Backtest (practice window 1-4 Dec 2026, exact integer replay of the house
-engine, verified against `makefun grade-local`): score 1,055,587,846,227
-pBTC (final 1,092,187,964,470 pBTC, worst drawdown 33,510 ppm, 4 trades).
-Hold-BTC baseline is 1,000,000,000,000 pBTC; the kit momentum baseline is
-620,892,344,722 pBTC. On time-reversed and sign-flipped mirrors of the
-practice window the bot makes no trades (score exactly 1.0).
+engine, verified against `makefun grade-local`): score 1,061,978,443,994
+pBTC (final 1,098,800,141,743 pBTC, worst drawdown 33,510 ppm, 4 trades). Hold-BTC baseline is 1,000,000,000,000 pBTC; the kit momentum
+baseline is 620,892,344,722 pBTC. On time-reversed and sign-flipped mirrors
+of the practice window the bot makes no trades (score exactly 1.0).
 """
 import json
 import sys
@@ -54,7 +53,10 @@ DEFAULT_PARAMS = {
     "trend": True,        # require fast MA > slow MA to buy
     "entry_mode": "trend",  # "trend": leg 1 on MA uptrend; "dip": leg 1 on dip
     "dd_guard_bps": 10000,  # portfolio drawdown guard (bps); 10000 = off
-    "flat_step": 284,     # from this step on: no buys, sell everything
+    "flat_step": 285,     # from this step on: no buys, sell everything
+    # (285, not 284: sweep2 5 Des — sell fills at step 286's open, still 2
+    # steps of buffer before the forced sale; dev 1.061978 vs 1.055588 at
+    # 284, same 4 trades, same 3.35% DD, identical halves/mirrors)
     "cooldown": 4,        # steps after a sell before rebuying the asset
     "exit_cross_mode": "never",  # "always" | "losers" (only when below entry) | "never"
     "margin_bps": 150,    # entry needs fast MA above slow MA by this margin

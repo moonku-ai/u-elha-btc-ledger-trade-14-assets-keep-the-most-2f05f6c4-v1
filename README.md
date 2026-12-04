@@ -8,7 +8,7 @@ A trend-following dip-leg trading bot for make.fun's "BTC Ledger: Trade 14 Asset
 
 Strategy in one line: buy only a confirmed uptrend (fast MA 8 above slow MA 32 by a 1.5% margin), scale in on 1.5% dips in up to 3 legs of 33%, ride with a 5% trailing stop, flatten before the end — and stay flat in BTC when there is no trend. See [STRATEGY.md](STRATEGY.md) for the full reasoning and backtest numbers.
 
-Practice window (1–4 Dec 2026, exact replay of the house engine): score **1.0556 BTC** (final 1.0922 BTC, worst drawdown 3.35%, 4 trades), vs 1.0 for holding BTC and 0.62 for the kit's momentum baseline. On downtrend mirrors of the practice window it makes no trades at all (score 1.0).
+Practice window (1–4 Dec 2026, exact replay of the house engine): score **1.0620 BTC** (final 1.0988 BTC, worst drawdown 3.35%, 4 trades), vs 1.0 for holding BTC and 0.62 for the kit's momentum baseline. On downtrend mirrors of the practice window it makes no trades at all (score 1.0).
 
 ## Run it
 
